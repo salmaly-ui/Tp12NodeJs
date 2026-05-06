@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatNexus - Communication en temps reel</title>
+  <link rel="stylesheet" href="/styles/nexus.css">
+</head>
+<body>
+  <div id="applicationRoot">
+    
+    <!-- Ecran de connexion -->
+    <div id="connectionScreen" class="screen connection-screen">
+      <div class="connection-card">
+        <div class="card-header">
+          <h1>ChatNexus</h1>
+          <p>Plateforme de communication instantanee</p>
+        </div>
+        
+        <form id="connectionForm">
+          <div class="form-field">
+            <label for="usernameField">Identifiant</label>
+            <input type="text" id="usernameField" placeholder="Votre pseudonyme" maxlength="25" required>
+            <span class="field-hint">Entre 3 et 25 caracteres</span>
+          </div>
+          
+          <div class="form-field">
+            <label for="roomSelect">Salon de discussion</label>
+            <select id="roomSelect">
+              <option value="General">General</option>
+              <option value="Technologie">Technologie</option>
+              <option value="Discussion">Discussion</option>
+              <option value="Aide">Aide</option>
+              <option value="Projets">Projets</option>
+              <option value="custom">Creer un nouveau salon...</option>
+            </select>
+          </div>
+          
+          <div id="customRoomField" class="form-field hidden">
+            <label for="customRoomInput">Nom du nouveau salon</label>
+            <input type="text" id="customRoomInput" placeholder="Nom du salon" maxlength="30">
+          </div>
+          
+          <button type="submit" class="btn-primary">Acceder au chat</button>
+        </form>
+        
+        <div class="card-footer">
+          <span class="status-indicator"></span>
+          Serveur actif
+        </div>
+      </div>
+    </div>
+    
+    <!-- Ecran de chat principal -->
+    <div id="chatScreen" class="screen chat-screen hidden">
+      <div class="chat-container">
+        
+        <!-- Barre laterale gauche -->
+        <aside class="sidebar-left">
+          <div class="user-profile">
+            <div class="avatar-placeholder" id="userAvatarPlaceholder"></div>
+            <div class="user-details">
+              <span id="currentUserDisplay" class="username-display"></span>
+              <span class="user-status">Connecte</span>
+            </div>
+            <button id="disconnectButton" class="icon-button" title="Se deconnecter">
+              <span class="button-icon">X</span>
+            </button>
+          </div>
+          
+          <div class="current-room">
+            <span class="room-label">Salon actuel</span>
+            <span id="currentRoomDisplay" class="room-name"></span>
+          </div>
+          
+          <div class="users-section">
+            <h3>Participants</h3>
+            <div id="usersListContainer" class="users-list">
+              <div class="loading-placeholder">Chargement...</div>
+            </div>
+          </div>
+        </aside>
+        
+        <!-- Zone centrale de chat -->
+        <main class="chat-area">
+          <div class="chat-header">
+            <h2 id="chatRoomTitle"></h2>
+            <div class="chat-stats">
+              <span id="messageCountDisplay">0</span> messages
+            </div>
+          </div>
+          
+          <div id="messagesContainer" class="messages-container">
+            <div id="messagesList" class="messages-list">
+              <div class="welcome-message">
+                Bienvenue sur ChatNexus
+              </div>
+            </div>
+          </div>
+          
+          <div id="typingNotification" class="typing-notification hidden">
+            <span class="typing-text">Quelqu'un est en train d'ecrire...</span>
+          </div>
+          
+          <form id="messageForm" class="message-form">
+            <div class="input-group">
+              <input type="text" id="messageInput" placeholder="Votre message... (format prive: @utilisateur message)" autocomplete="off">
+              <button type="submit" class="send-button">Envoyer</button>
+            </div>
+            <div class="form-helper">
+              Conseil: Utilisez @nom_utilisateur pour un message prive
+            </div>
+          </form>
+        </main>
+        
+        <!-- Barre laterale droite (informations) -->
+        <aside class="sidebar-right">
+          <div class="info-panel">
+            <h3>Information</h3>
+            <div class="info-content">
+              <p><strong>Statut:</strong> <span id="connectionStatus">Connecte</span></p>
+              <p><strong>Salon cree:</strong> <span id="roomCreationInfo">-</span></p>
+            </div>
+          </div>
+          
+          <div class="commands-panel">
+            <h3>Commandes</h3>
+            <ul class="commands-list">
+              <li><code>/help</code> - Afficher l'aide</li>
+              <li><code>/clear</code> - Effacer l'affichage</li>
+              <li><code>/users</code> - Lister les utilisateurs</li>
+            </ul>
+          </div>
+        </aside>
+        
+      </div>
+    </div>
+    
+  </div>
+  
+  <!-- Systeme de notifications -->
+  <div id="notificationContainer" class="notification-container"></div>
+  
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/scripts/NexusClient.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "room": {
+    "maxUsersPerRoom": 100,
+    "defaultRooms": ["General", "Technologie", "Discussion", "Aide", "Projets"],
+    "messageHistoryLimit": 50
+  },
+  "chat": {
+    "maxMessageLength": 500,
+    "rateLimit": {
+      "enabled": true,
+      "maxMessagesPerMinute": 30,
+      "cooldownSeconds": 2
+    }
+  },
+  "moderation": {
+    "defaultMuteDuration": 60,
+    "maxMuteDuration": 3600,
+    "kickOnSpam": true
+  },
+  "features": {
+    "ephemeralMessages": true,
+    "privateMessages": true,
+    "reactions": true,
+    "commands": true
+  }
+}

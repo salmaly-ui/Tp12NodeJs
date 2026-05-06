@@ -1,0 +1,21 @@
+{
+  "name": "chatnexus",
+  "version": "1.0.0",
+  "description": "Application de communication temps reel",
+  "main": "core/ServerBootstrap.js",
+  "scripts": {
+    "start": "node core/ServerBootstrap.js",
+    "dev": "nodemon core/ServerBootstrap.js",
+    "test": "node --test tests/"
+  },
+  "keywords": ["chat", "websocket", "realtime"],
+  "author": "VotreNom",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.5.4"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
+  }
+}
